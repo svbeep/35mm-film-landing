@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MZLSF6HX');</script>
+<!-- End Google Tag Manager -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>35mm Film Photography Starter Pack</title>
+    
+    <!-- ========================================== -->
+    <!-- GA4 TRACKING CODE PLACEHOLDER              -->
+    <!-- Paste your Google tag (gtag.js) right here -->
+    <!-- ========================================== -->
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for Retro/Elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    },
+                    colors: {
+                        film: {
+                            bg: '#F4F1EA',     /* Warm off-white paper */
+                            dark: '#2C2A28',   /* Soft black */
+                            accent: '#D95C41', /* Vintage orange/red */
+                            light: '#E8E4DA'   /* Slightly darker off-white for contrast */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* CSS Film Grain Overlay */
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.35;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-film-bg text-film-dark antialiased relative min-h-screen flex flex-col">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZLSF6HX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <!-- Grain overlay -->
+    <div class="film-grain"></div>
+
+    <!-- Navigation -->
+    <nav class="w-full border-b border-film-dark/10 p-6 flex justify-between items-center relative z-10">
+        <div class="font-mono font-bold text-xl tracking-tighter uppercase">Analog<span class="text-film-accent">.</span>ISO</div>
+        <div class="font-mono text-xs tracking-widest text-film-dark/60">EST. 2026</div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col items-center relative z-10">
+        
+        <!-- Hero Section (Conversion Point 1) -->
+        <section class="w-full max-w-4xl px-6 py-20 text-center flex flex-col items-center">
+            <span class="font-mono text-sm tracking-widest text-film-accent mb-4 uppercase">Free Starter Pack</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight">
+                Master the Art of <br><span class="italic font-light">35mm Film</span>
+            </h1>
+            <p class="font-mono text-film-dark/70 mb-10 max-w-xl mx-auto leading-relaxed">
+                Everything you need to shoot your first roll of ISO 200, develop your eye, and embrace the beautiful imperfections of analog photography.
+            </p>
+            <!-- Conversion Point 1: Download Button -->
+            <button id="btn-download-guide" class="bg-film-dark text-film-bg font-mono uppercase tracking-wider px-8 py-4 rounded hover:bg-film-accent transition-colors duration-300 shadow-lg flex items-center gap-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                Download Free Guide
+            </button>
+        </section>
+
+        <!-- Video Section (Conversion Point 2) -->
+        <section class="w-full max-w-5xl px-6 py-12">
+            <div class="relative w-full aspect-video bg-film-light rounded-lg overflow-hidden border border-film-dark/10 shadow-xl group flex items-center justify-center">
+                <!-- Mock Video Background -->
+                <img src="https://images.unsplash.com/photo-1516961642265-531546e84af2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Vintage Camera" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-multiply grayscale group-hover:grayscale-0 transition-all duration-700">
+                
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-film-dark/30 group-hover:bg-film-dark/10 transition-all duration-500"></div>
+
+                <!-- Conversion Point 2: Play Button -->
+                <button id="btn-play-video" class="relative z-10 w-20 h-20 bg-film-accent/90 text-film-bg rounded-full flex items-center justify-center hover:scale-110 hover:bg-film-accent transition-all duration-300 shadow-2xl backdrop-blur-sm">
+                    <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                
+                <div class="absolute bottom-4 left-6 z-10 font-mono text-film-bg text-sm tracking-wider drop-shadow-md">
+                    01 // THE BASICS OF EXPOSURE
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section (Conversion Point 3) -->
+        <section class="w-full max-w-2xl px-6 py-24 text-center">
+            <div class="border-t border-b border-film-dark/10 py-16">
+                <h2 class="text-3xl font-serif mb-4">Join the Darkroom</h2>
+                <p class="font-mono text-sm text-film-dark/70 mb-8">Weekly tips, film stock reviews, and inspiration delivered straight to your inbox.</p>
+                
+                <!-- Conversion Point 3: Form -->
+                <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                    <input type="email" id="email-input" required placeholder="your@email.com" class="flex-grow px-4 py-3 bg-transparent border border-film-dark/30 rounded font-mono text-sm focus:outline-none focus:border-film-accent placeholder-film-dark/40 transition-colors">
+                    <button type="submit" id="btn-subscribe" class="bg-film-accent text-film-bg font-mono uppercase tracking-wider px-6 py-3 rounded hover:bg-film-dark transition-colors duration-300">
+                        Subscribe
+                    </button>
+                </form>
+
+                <!-- Success Message (Hidden by default) -->
+                <div id="form-success" class="hidden mt-6 p-4 bg-green-900/10 border border-green-900/20 text-green-800 rounded font-mono text-sm">
+                    Thanks for subscribing! Check your inbox for the developer fluid.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Conversion Point 4) -->
+    <footer class="w-full border-t border-film-dark/10 p-6 flex flex-col sm:flex-row justify-between items-center relative z-10 font-mono text-xs text-film-dark/50 mt-auto">
+        <p>&copy; 2026 Analog.ISO. All rights reserved.</p>
+        <div class="mt-4 sm:mt-0 flex gap-6">
+            <!-- Conversion Point 4: Outbound Link -->
+            <a href="https://www.instagram.com/explore/tags/35mm/" target="_blank" rel="noopener noreferrer" id="link-instagram-outbound" class="hover:text-film-accent transition-colors flex items-center gap-1">
+                Instagram <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic for the Form -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('newsletter-form');
+            const successMessage = document.getElementById('form-success');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent page reload
+                
+                // Hide the form inputs and show the success message
+                form.style.display = 'none';
+                successMessage.classList.remove('hidden');
+                
+                // Note for GA4 testing: In your GA4 setup, you will want to track 
+                // the specific 'submit' event on the 'newsletter-form' element, or 
+                // a 'click' on the 'btn-subscribe' ID.
+            });
+        });
+    </script>
+</body>
+</html>
