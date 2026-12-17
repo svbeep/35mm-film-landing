@@ -169,5 +169,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             });
         });
     </script>
+    <!-- Form tracking signals for GTM. Only statuses are sent, never names or emails -->
+    <script>
+        (() => {
+            const frame = document.querySelector('.hs-form-frame');
+            let started = false, submitted = false, abandoned = false, status = 'empty';
+            const push = (event, extra) => {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push(Object.assign({ event, form_status: undefined }, extra));
+            };
+
+            // form_view: at least half of the form is on screen
+            const observer = new IntersectionObserver((entries) => {
+                if (entries.some((e) => e.isIntersecting && e.target.offsetHeight > 100)) {
+                    observer.disconnect();
+                    push('form_view');
+                }
+            }, { threshold: 0.5 });
+            const formReady = () => { observer.unobserve(frame); observer.observe(frame); };
+            window.addEventListener('hs-form-event:on-ready', formReady);
+            formReady();
+
+            // lead_form_start: first click into the form; then keep track of how much is filled in
+            setInterval(async () => {
+                if (submitted) return;
+                if (!started && document.activeElement === frame.querySelector('iframe')) {
+                    started = true;
+                    push('lead_form_start');
+                }
+                if (!started || !window.HubSpotFormsV4) return;
+                try {
+                    const form = window.HubSpotFormsV4.getForms()[0];
+                    const fields = await form.getFormFieldValues();
+                    const filled = fields.filter((f) => String(f.value || '').trim() !== '').length;
+                    status = filled === 0 ? 'empty' : filled < fields.length ? 'partial' : 'filled';
+                } catch (e) { /* keep the last known status */ }
+            }, 500);
+
+            // form_abandon: started, not submitted, leaving the page
+            window.addEventListener('pagehide', () => {
+                if (started && !submitted && !abandoned) {
+                    abandoned = true;
+                    push('form_abandon', { form_status: status });
+                }
+            }, { capture: true });
+
+            window.addEventListener('hs-form-event:on-submission:failed', () => push('form_error'));
+            window.addEventListener('hs-form-event:on-submission:success', () => { submitted = true; });
+        })();
+    </script>
 </body>
 </html>
